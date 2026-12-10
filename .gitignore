@@ -1,1 +1,5 @@
 *.swp
+Scripts/__pycache__
+index.html
+preview.html
+style.pdf
