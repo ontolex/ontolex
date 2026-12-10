@@ -841,7 +841,8 @@ Latin words *amare* and *videre*.
 ## Part of Speech
 
 The part of speech of a lexical entry can be specified by using the
-[=part of speech=] property, which is defined as follows:
+[=part of speech=] property. As each [=lexical entry=] has exactly one part of
+speech, the property is functional. It is defined as follows:
 
 <div class="entity" about="ontolex:partOfSpeech" typeof="owl:ObjectProperty">
 <objectProperty property="rdfs:label" lang="en">Part of Speech</objectProperty>
@@ -852,6 +853,7 @@ The part of speech of a lexical entry can be specified by using the
 <range>rdfs:Resource</range>
 <equivalentProperty>lexinfo:partOfSpeech</equivalentProperty>
 <equivalentProperty>http://www.lexinfo.net/ontology/3.0/lexinfo#partOfSpeech</equivalentProperty>
+<functional/>
 </div>
 </div>
 
