@@ -175,6 +175,16 @@ pre.mermaid svg {
     max-width: 100%;
     height: auto;
 }
+/* In print nothing can scroll, so scale wide diagrams down to the page */
+@media print {
+    pre.mermaid {
+        overflow: visible !important;
+    }
+    pre.mermaid svg {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+}
 
 
  </style>

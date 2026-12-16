@@ -141,6 +141,28 @@ below, with the use of the OntoLex module being the minimal choice.
 -   Variation and Translation (vartrans)
 -   Linguistic Metadata (lime)
 
+Further modules are published separately:
+
+-   [Lexicography (lexicog)](https://www.w3.org/2019/09/lexicog/), for the
+    representation of dictionaries and other lexicographic resources
+-   [Morphology (morph)](https://ontolex.github.io/morph/), for inflection
+    and word formation
+-   [Frequency, Attestation and Corpus Information
+    (frac)](https://ontolex.github.io/frequency-attestation-corpus-information/),
+    for information derived from corpora
+
+This is version 1.1 of the model, which revises [version
+1.0](https://www.w3.org/2016/05/ontolex/) of May 2016. The main additions in
+version 1.1 are:
+
+-   [=part of speech=] and [=part of speech label=] properties
+-   [=inflected form=] and [=form restriction=]
+-   [=usage example=], [=concept definition=] and [=confidence=]
+-   [=lexicographic entry=], to group lexical entries, forms, senses and
+    concepts
+-   [=sense translation=], in the Variation and Translation module
+-   examples based on LexInfo 3.0, and guidance on using PROV-O
+
 The last three sections do not describe the formal modelling but clarify
 
 -   how one can add linguistic levels of description by means of
@@ -242,7 +264,7 @@ It is important to also mention what is not the purpose of the model:
     (NIF)](https://github.com/NLP2RDF/ontologies)
     or the [Extremely Annotational RDF Markup
     (Earmark)](https://essepuntato.it/earmark/shell/current/shell.html).
--   It is not a formal model of semantics but a model of lexicography.
+-   It is not a formal model of semantics but a model of lexical data.
     The model is not supposed to be used to define an ontology and
     instead assumes that there is a given ontology in some ontology
     language that is to be linked to a lexicon that expresses how the
@@ -260,9 +282,7 @@ It is important to also mention what is not the purpose of the model:
 -   The lexicon model for ontologies is a model for describing lexical
     resources in connection to ontologies, it is not a generic
     vocabulary supporting the publication of any sort of linguistic data
-    including typological data, corpora, word lists etc. See the
-    activities of the [Open Linguistics Working
-    Group](http://linguistics.okfn.org/) for more information here.
+    including typological data, corpora, word lists etc.
 
 </section>
 
@@ -281,6 +301,12 @@ modules of the overall model:
 All modules may be imported from the following URL:
 
 -   <http://www.w3.org/ns/lemon/all>
+
+The modules published separately have the following namespaces:
+
+-   <http://www.w3.org/ns/lemon/lexicog>\#
+-   <http://www.w3.org/ns/lemon/morph>\#
+-   <http://www.w3.org/ns/lemon/frac>\#
 
 </section>
 
@@ -618,21 +644,21 @@ would look as follows (in Turtle syntax):
 <aside class="example" title="Canonical forms of the entries cat, marry and high" src="Examples/ontolex/example5.ttl">
 
 ```turtle
-:lex_cat a ontolex:LexicalEntry, ontolex:Word;
+:lex_cat a ontolex:LexicalEntry;
      ontolex:canonicalForm :form_cat;
      rdfs:label "cat"@en .
 
 :form_cat a ontolex:Form;
      ontolex:writtenRep "cat"@en .
 
-:lex_marry a ontolex:LexicalEntry, ontolex:Word;
+:lex_marry a ontolex:LexicalEntry;
      ontolex:canonicalForm :form_marry;
      rdfs:label "marry"@en .
 
 :form_marry a ontolex:Form;
      ontolex:writtenRep "marry"@en .
 
-:lex_high a ontolex:LexicalEntry, ontolex:Word;
+:lex_high a ontolex:LexicalEntry;
      ontolex:canonicalForm :form_high;
      rdfs:label "high"@en .
 
@@ -743,6 +769,7 @@ The [=form restriction=] class is intended to provide a way to specify the set o
 <div property="rdfs:comment"> A <dfn>form restriction</dfn> represents a set of grammatical features of the forms in which a lexical sense occurs.</div>
 
 <div class="description">
+<equivalentClass>lexicog:FormRestriction</equivalentClass>
 </div>
 </div>
 
@@ -758,6 +785,7 @@ There are cases in which a specific [=lexical Sense=] does not allow for all the
 <div class="description">
 <domain>[=Lexical Sense=]</domain>
 <range>[=Form Restriction=]</range>
+<equivalentProperty>lexicog:restrictedTo</equivalentProperty>
 </div>
 </div>
 
@@ -954,8 +982,9 @@ captured as shown in the following example:
 ```
 </aside>
 
-Two terms may be different lexical entries if they are distinct in
-part-of-speech, gender, inflected forms or etymology. For example the
+Words or expressions with the same written form are modeled as different
+lexical entries if they differ in part of speech, gender, inflected forms or
+etymology. For example the
 following words with lemma \'bank\' are all considered distinct:
 
 <aside class="example" title="Distinct lexical entries with the lemma bank" src="Examples/ontolex/example10a.ttl">
@@ -1256,7 +1285,7 @@ refer to the DBpedia class [River](http://dbpedia.org/ontology/River):
 The following example shows usage information on a lexical sense, with
 its source recorded using PROV-O, and on a form:
 
-<aside class="example">
+<aside class="example" title="Usage notes on a sense and a form: surco ferroviario" src="Examples/ontolex/example12a.ttl">
 
 ```turtle
 @prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
@@ -1333,7 +1362,7 @@ There are occasions in which lexicographic records also include an example of us
 </div>
 </div>
 
-The property [=example=] relates an [=lexical sense=] with a [=usage example=].
+The property [=example=] relates a [=lexical sense=] with a [=usage example=].
 
 <div class="entity" about="ontolex:example" typeof="owl:ObjectProperty">
 <objectProperty property="rdfs:label" lang="en">Example</objectProperty>
@@ -1606,6 +1635,7 @@ A [=lexical concept=] is linked to a
 In certain lexicographic and terminological scenarios, there is a requirement to group multiple [=lexical entries=] or [=lexical senses=] under a single headword or organizational unit. This is particularly frequent in the retrodigitization of traditional dictionaries, where a single printed entry might contain information spanning different parts of speech, or where senses need to be organized into specific hierarchies and sequences.
 
 To address these needs, the [=Lexicographic Entry=] class, which corresponds to the [*Entry*](http://www.w3.org/ns/lemon/lexicog#Entry) class of the lexicog module, can act as a container that allows for:
+
 * **Grouping by Part of Speech**: Managing cases where a single headword relates to multiple [=lexical entries=] (e.g., a word that acts as both a noun and a verb), ensuring consistency with original sources.
 * **Sense Organization**: Providing a mechanism to order [=lexical senses=] to reflect the structure of authoritative resources.
 
@@ -4752,6 +4782,7 @@ The Provenance Ontology (PROV-O) can be used in conjunction with the OntoLex-lem
 Notes are key elements of traditional term records, providing additional information such as usage recommendations, domain data, and references. These are considered valuable pieces of knowledge for language professionals and remain present in authoritative resources like IATE. Such information often includes usage recommendations expressed as text strings or links to related resources.
 
 When terminological data is modeled, sources play a critical role in ensuring traceability for definitions, term notes, and contexts. We distinguish between two types of sources:
+
 * **Intermediate Sources**: Information providers such as existing linguistic resources (e.g., IATE) or applications (e.g., a Definition Extractor).
 * **Original Sources**: Direct sources including corpora (e.g., European Legislation), organizations (e.g., European Commission), or individuals (e.g., a specific terminologist).
 
@@ -4782,11 +4813,13 @@ Provenance can also be applied to [=usage=] notes to track the authority behind 
 <div class="example" title="The provenance of a usage note" src="Examples/other/example-prov2.ttl">
 ```turtle
 :surcoFerroviario a ontolex:LexicalEntry ;
-    ontolex:evokes :surcoFerroviario_concept .
+    ontolex:sense :surcoFerroviario_sense .
 
-:surcoFerroviario_concept ontolex:usage :surcoFerroviario_concept_usage .
+:surcoFerroviario_sense a ontolex:LexicalSense ;
+    ontolex:isLexicalizedSenseOf :surcoFerroviario_concept ;
+    ontolex:usage :surcoFerroviario_sense_usage .
 
-:surcoFerroviario_concept_usage a prov:Entity ;
+:surcoFerroviario_sense_usage a prov:Entity ;
     rdf:value "Atención: aunque en documentos como las Directivas 95/19/CE y 2001/14/CE y la propia Ley 39/2003, de 17 de noviembre, del Sector Ferroviario se usan los términos franja y ruta, el término acordado tras consultar con el Ministerio de Fomento español es el aquí indicado."@es ;
     prov:hadPrimarySource [ a prov:Entity ;
                              rdfs:label "DGT-ES-TERM" ] .
@@ -4815,4 +4848,7 @@ and are gratefully acknowledged.
 -   Elena Montiel Ponsoda, Ontology Engineering Group, Universidad
     Politécnica de Madrid, Spain
 -   Armando Stellato, Università degli Studi di Roma Tor Vergata, Italy
+
+We also thank the other members of the OntoLex community group for their
+valuable input and continuous support.
 </section>
