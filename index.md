@@ -769,6 +769,7 @@ The [=form restriction=] class is intended to provide a way to specify the set o
 <div property="rdfs:comment"> A <dfn>form restriction</dfn> represents a set of grammatical features of the forms in which a lexical sense occurs.</div>
 
 <div class="description">
+<equivalentClass>lexicog:FormRestriction</equivalentClass>
 </div>
 </div>
 
@@ -784,6 +785,7 @@ There are cases in which a specific [=lexical Sense=] does not allow for all the
 <div class="description">
 <domain>[=Lexical Sense=]</domain>
 <range>[=Form Restriction=]</range>
+<equivalentProperty>lexicog:restrictedTo</equivalentProperty>
 </div>
 </div>
 
