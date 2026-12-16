@@ -181,7 +181,6 @@ pre.mermaid svg {
         overflow: visible !important;
     }
     pre.mermaid svg {
-        width: 100% !important;
         max-width: 100% !important;
         height: auto !important;
     }
