@@ -203,7 +203,9 @@ def document_prefixes(soup):
             for i in range(0, len(tokens) - 1, 2) if tokens[i].endswith(":")}
 
 def add_uris(soup):
-    """State the full URI of each defined entity, after its label, e.g.
+    """Give each defined entity's prefixed name in brackets after its label,
+    e.g. "Lexical Entry (ontolex:LexicalEntry)", and state its full URI on the
+    next line, e.g.
     <p><strong>URI:</strong> <a href="https://www.w3.org/ns/lemon/ontolex#LexicalEntry"
     class="uri">http://www.w3.org/ns/lemon/ontolex#LexicalEntry</a></p>
     The link uses HTTPS, as www.w3.org redirects to it, while the text
@@ -227,6 +229,10 @@ def add_uris(soup):
         p.extend([strong, " ", a])
         label = entity.find("p", recursive=False)
         if label:
+            # Outside the rdfs:label element, so the ontology is unaffected
+            name = soup.new_tag("code")
+            name.string = about
+            label.extend([" (", name, ")"])
             label.insert_after(p)
             label.insert_after("\n")
         else:

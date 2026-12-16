@@ -108,8 +108,9 @@ with respect to an ontology or vocabulary.
 </section>
 
 <section id="sotd">
-This document is the first official report of the OntoLex community
-group. It does not represent the view of single individuals but reflects
+This document is an updated version of the [first official report of the
+OntoLex community group](https://www.w3.org/2016/05/ontolex/), published on
+10 May 2016. It does not represent the view of single individuals but reflects
 the consensus and agreement reached as part of the regular group
 discussions. The report should be regarded as the official specification
 of *lemon*.
@@ -524,7 +525,7 @@ of the same lexical entry:
 ```
 </aside>
 
-The general property [=representation=] is used to assign strings to forms
+The general property [=representation=] is used to assign strings to forms:
 
 <div class="entity" about="ontolex:representation" typeof="owl:DatatypeProperty">
 <datatypeProperty property="rdfs:label" lang="en">Representation</datatypeProperty>
@@ -573,17 +574,6 @@ Phonetic representation and written representation are both considered
 to be sub-properties of a more general property
 [=representation=], for which users may define
 extra sub-properties as required.
-
-<div class="entity" about="ontolex:representation" typeof="owl:DatatypeProperty">
-<datatypeProperty property="rdfs:label" lang="en">Representation</datatypeProperty>
-
-<div property="rdfs:comment"> The **representation** property indicates a string by which the form is represented according to some scheme. </div>
-
-<div class="description">
-<domain>[=Form=]</domain>
-<range>rdf:langString</range>
-</div>
-</div>
 
 A [=lexical entry=] has a [=canonical form=], which is the form that primarily
 identifies this entry and may be used as an index term in the lexicon.
@@ -688,7 +678,7 @@ describe the type of abbreviation:
 
 :national_aeronautics_and_space_administration a ontolex:LexicalEntry, ontolex:MultiWordExpression ;
   ontolex:canonicalForm :form_national_aeronautics_and_space_administration ;
-  lexinfo:abbreviationFor :nasa ;
+  lexinfo:fullFormFor :nasa ;
   rdfs:label "National Aeronautics and Space Administration"@en .
 
 :form_national_aeronautics_and_space_administration a ontolex:Form ;
@@ -851,7 +841,8 @@ Latin words *amare* and *videre*.
 ## Part of Speech
 
 The part of speech of a lexical entry can be specified by using the
-[=part of speech=] property, which is defined as follows:
+[=part of speech=] property. As each [=lexical entry=] has exactly one part of
+speech, the property is functional. It is defined as follows:
 
 <div class="entity" about="ontolex:partOfSpeech" typeof="owl:ObjectProperty">
 <objectProperty property="rdfs:label" lang="en">Part of Speech</objectProperty>
@@ -862,6 +853,7 @@ The part of speech of a lexical entry can be specified by using the
 <range>rdfs:Resource</range>
 <equivalentProperty>lexinfo:partOfSpeech</equivalentProperty>
 <equivalentProperty>http://www.lexinfo.net/ontology/3.0/lexinfo#partOfSpeech</equivalentProperty>
+<functional/>
 </div>
 </div>
 
@@ -970,39 +962,54 @@ following words with lemma \'bank\' are all considered distinct:
 
 ```turtle
 :bank1_en a ontolex:LexicalEntry ;
+  ontolex:canonicalForm :bank1_en_form ;
   dct:language <http://id.loc.gov/vocabulary/iso639-2/eng>, <http://lexvo.org/id/iso639-1/en> ;
   lexinfo:partOfSpeech lexinfo:noun ;
   lexinfo:etymologicalRoot :banque_frm ;
   ontolex:denotes <http://dbpedia.org/resource/Bank> .
 
+:bank1_en_form ontolex:writtenRep "bank"@en .
+
 :bank2_en a ontolex:LexicalEntry ;
+  ontolex:canonicalForm :bank2_en_form ;
   dct:language <http://id.loc.gov/vocabulary/iso639-2/eng>, <http://lexvo.org/id/iso639-1/en> ;
   lexinfo:partOfSpeech lexinfo:noun ;
   lexinfo:etymologicalRoot :hobanca_ang ;
   ontolex:denotes <http://dbpedia.org/resource/Bank_(geography)> .
 
+:bank2_en_form ontolex:writtenRep "bank"@en .
+
 :bank3_en a ontolex:LexicalEntry ;
+  ontolex:canonicalForm :bank3_en_form ;
   dct:language <http://id.loc.gov/vocabulary/iso639-2/eng>, <http://lexvo.org/id/iso639-1/en> ;
   lexinfo:partOfSpeech lexinfo:verb ;
   lexinfo:etymologicalRoot :hobanca_ang ;
   ontolex:denotes <http://dbpedia.org/resource/Banked_turn> .
 
+:bank3_en_form ontolex:writtenRep "bank"@en .
+
 :bank1_de a ontolex:LexicalEntry ;
+  ontolex:canonicalForm :bank1_de_form ;
   dct:language <http://id.loc.gov/vocabulary/iso639-2/deu>, <http://lexvo.org/id/iso639-1/de> ;
   lexinfo:partOfSpeech lexinfo:noun ;
   lexinfo:gender lexinfo:feminine ;
   ontolex:denotes <http://dbpedia.org/resource/Bank> ;
   ontolex:otherForm :banken .
 
+:bank1_de_form ontolex:writtenRep "Bank"@de .
+
 :banken ontolex:writtenRep "Banken"@de ;
   lexinfo:number lexinfo:plural .
 
 :bank2_de a ontolex:LexicalEntry ;
+  ontolex:canonicalForm :bank2_de_form ;
   dct:language <http://id.loc.gov/vocabulary/iso639-2/deu>, <http://lexvo.org/id/iso639-1/de> ;
   lexinfo:partOfSpeech lexinfo:noun ;
   lexinfo:gender lexinfo:feminine ;
   ontolex:denotes <http://dbpedia.org/resource/Bench_(furniture)> ;
   ontolex:otherForm :baenke .
+
+:bank2_de_form ontolex:writtenRep "Bank"@de .
 
 :baenke ontolex:writtenRep "Bänke"@de ;
   lexinfo:number lexinfo:plural .
@@ -1021,33 +1028,6 @@ Properties in the model for linking to ontologies have an inverse
 property named as \"is *x*-ed by\", where *x* is the original property
 name to enable the lexicon to be defined in an ontology focused manner.
 In the case of denotes this property is <dfn>is denoted by</dfn>.
-
-In some cases the meaning of a lexical entry is not explicit in the
-given ontology. Yet, to represent the meaning of a lexical entry we
-might want to create a new class at the interface between lexicon and
-ontology by reusing atomic ontological entities defined in the ontology
-in question. For example, we might want to express the meaning of an
-adjective by creating an anonymous restriction class at the level of the
-lexicon-ontology interface. This is illustrated below for the adjective
-\"female\" expressing the membership of an anonymous class
-$∃gender.\{female\}$:
-
-<aside class="example" title="An adjective denoting an anonymous class: female" src="Examples/ontolex/example10b.ttl">
-
-```turtle
-:female a ontolex:LexicalEntry; 
-  lexinfo:partOfSpeech lexinfo:adjective;
-  ontolex:canonicalForm :female_canonical_form;
-  ontolex:sense :female_sense.
-
-:female_canonical_form ontolex:writtenRep "female"@en.
-
-:female_sense ontolex:reference [
-    a owl:Restriction;
-    owl:onProperty <http://dbpedia.org/ontology/gender> ;
-    owl:hasValue <http://dbpedia.org/resource/Female> ] .
-```
-</aside>
 
 </section>
 
@@ -1158,6 +1138,33 @@ The inverse of the [=sense=] property is <dfn>is sense of</dfn>, which relates a
 
 The inverse of [=reference=] is <dfn>is reference of</dfn>, which relates an
 ontology element to the [=lexical sense=] that refers to it.
+
+In some cases the meaning of a lexical entry is not explicit in the
+given ontology. Yet, to represent the meaning of a lexical entry we
+might want to create a new class at the interface between lexicon and
+ontology by reusing atomic ontological entities defined in the ontology
+in question. For example, we might want to express the meaning of an
+adjective by creating an anonymous restriction class at the level of the
+lexicon-ontology interface. This is illustrated below for the adjective
+\"female\" expressing the membership of an anonymous class
+$∃gender.\{female\}$:
+
+<aside class="example" title="An adjective denoting an anonymous class: female" src="Examples/ontolex/example10b.ttl">
+
+```turtle
+:female a ontolex:LexicalEntry; 
+  lexinfo:partOfSpeech lexinfo:adjective;
+  ontolex:canonicalForm :female_canonical_form;
+  ontolex:sense :female_sense.
+
+:female_canonical_form ontolex:writtenRep "female"@en.
+
+:female_sense ontolex:reference [
+    a owl:Restriction;
+    owl:onProperty <http://dbpedia.org/ontology/gender> ;
+    owl:hasValue <http://dbpedia.org/resource/Female> ] .
+```
+</aside>
 
 The [=sense=] property does not by itself impose an order on the senses of a
 lexical entry. As many dictionaries present senses in a meaningful order (for
@@ -1807,13 +1814,16 @@ The object property [=syntactic argument property=] is used to relate a
 
 The following example shows how to extend the example for the verb *(to)
 own* by specifically indicating the arguments, in this case via two
-
 specific sub-properties of [=syntactic argument property=], i.e.
 [LexInfo subject](http://www.lexinfo.net/ontology/3.0/lexinfo#subject)
 or
-[LexInfo direct object](http://www.lexinfo.net/ontology/3.0/lexinfo#object)
+[LexInfo direct object](http://www.lexinfo.net/ontology/3.0/lexinfo#directObject)
 defined in the external [LexInfo
-ontology](http://www.lexinfo.net/ontology/3.0/lexinfo).
+ontology](http://www.lexinfo.net/ontology/3.0/lexinfo). Because these are
+sub-properties, the [=syntactic argument property=] does not need to be stated
+as well: from `lexinfo:subject` it follows that `:own_frame_subj` is a
+[=syntactic argument=] of `:own_frame_transitive`, related to it by
+`synsem:synArg`. The later examples follow the same pattern.
 
 <aside class="example" title="Syntactic arguments of the transitive frame of (to) own" src="Examples/synsem/example2.ttl">
 
@@ -1909,7 +1919,7 @@ Predicates with an arity of more than two can be represented by complex
 senses (see below). This is due to the fact that this module is aligned
 to RDF and OWL, which distinguish between: individuals/resources
 (constants), classes (unary predicates) and properties (predicates of
-arity \"2\").
+arity 2).
 
 In the following, we introduce three sub-properties of the
 [=ontology correspondence=] property. The first
@@ -1931,7 +1941,7 @@ Following the terminology used in RDF/OWL we call the first argument of
 a property its **subject** and the second argument the **object**. The
 *synsem* module defines two properties [=subject of property=] and
 [=object of property=] that can be used to refer to the 1st (subject) and 2nd
-(object) argument of a property, that is a predicate of arity \"2\".
+(object) argument of a property, that is a predicate of arity 2.
 
 <div class="entity" about="synsem:subjOfProp" typeof="owl:ObjectProperty">
 <objectProperty property="rdfs:label" lang="en">Subject of Property</objectProperty>
@@ -4800,12 +4810,8 @@ and are gratefully acknowledged.
     Zampolli», Italian National Research Council, Italy
 -   Aldo Gangemi, Laboratoire d\'Informatique de Paris Nord, Université
     Paris 13, France
--   Jorge Gracia, Ontology Engineering Group, Universidad Politécnica de
-    Madrid, Spain
 -   Thierry Declerck, Deutsches Forschungszentrum für Künstliche
     Intelligenz GmbH, Germany
--   Anas Fahad Khan, Institute for Computational Linguistics «A.
-    Zampolli», Italian National Research Council, Italy
 -   Elena Montiel Ponsoda, Ontology Engineering Group, Universidad
     Politécnica de Madrid, Spain
 -   Armando Stellato, Università degli Studi di Roma Tor Vergata, Italy
